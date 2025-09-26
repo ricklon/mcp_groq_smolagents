@@ -35,9 +35,24 @@ MODELS_TO_TEST = {
         "description": "Latest Qwen3-Coder, excellent for tool calling and agentic coding"
     },
     3: {
-        "name": "Qwen3-8B",
-        "id": "Qwen/Qwen3-8B",
-        "description": "Newer architecture, excellent tool calling"
+        "name": "Qwen3-Coder-480B-A35B-Instruct",
+        "id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "description": "Most powerful Qwen3 variant, best for complex agent tasks"
+    },
+    4: {
+        "name": "CodeLlama-34b-Instruct",
+        "id": "codellama/CodeLlama-34b-Instruct-hf",
+        "description": "Meta's CodeLlama 34B, strong code generation and tool calling"
+    },
+    5: {
+        "name": "CodeLlama-13b-Instruct",
+        "id": "codellama/CodeLlama-13b-Instruct-hf",
+        "description": "CodeLlama 13B, balanced performance for code tasks"
+    },
+    6: {
+        "name": "CodeLlama-7b-Instruct",
+        "id": "codellama/CodeLlama-7b-Instruct-hf",
+        "description": "CodeLlama 7B, fast and efficient for simple code tasks"
     }
 }
 

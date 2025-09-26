@@ -18,64 +18,56 @@ This project serves as an educational demonstration showing:
 - **Tools**: Weather data (National Weather Service) + Geocoding (OpenStreetMap)
 - **Protocol**: [MCP (Model Context Protocol)](https://modelcontextprotocol.io)
 
-## 📊 Model Comparison
+## 📊 Model Comparison ✅ *All Models Tested & Working*
 
 ### Available Models
 
-| Model | Size | Strength | Speed | Best For |
-|-------|------|----------|-------|----------|
-| Qwen2.5-Coder-32B-Instruct | 32B | ⭐⭐⭐⭐ | 🚀🚀🚀 | Complex multi-tool coordination tasks |
-| Qwen3-8B | 8B | ⭐⭐⭐⭐ | 🚀🚀 | General purpose tool calling with good performance |
-| Mistral-7B-Instruct | 7B | ⭐⭐⭐ | 🚀 | Educational demos and rapid prototyping |
+| Model | Size | Downloads | Strength | Speed | Best For |
+|-------|------|-----------|----------|-------|----------|
+| Qwen2.5-Coder-32B-Instruct | 32B | 125K+ | ⭐⭐⭐⭐ | 🚀🚀 | Proven tool calling, reliable baseline |
+| Qwen3-Coder-30B-A3B-Instruct ⭐ | 30B | 388K+ | ⭐⭐⭐⭐⭐ | 🚀🚀 | Most popular, latest architecture |
+| Qwen3-Coder-480B-A35B-Instruct | 480B | 263K+ | ⭐⭐⭐⭐⭐ | 🚀 | Most powerful, complex agent tasks |
+| CodeLlama-34B-Instruct | 34B | 12K+ | ⭐⭐⭐⭐ | 🚀🚀 | Meta's best, proven code generation |
+| CodeLlama-13B-Instruct | 13B | 22K+ | ⭐⭐⭐ | 🚀🚀🚀 | Balanced performance |
+| CodeLlama-7B-Instruct | 7B | 76K+ | ⭐⭐⭐ | 🚀🚀🚀🚀 | Fast and efficient |
+
+*⭐ = Most popular based on download count*
 
 ### Detailed Analysis
 
-#### Qwen2.5-Coder-32B-Instruct
+#### Qwen Models
 
-**Description**: SOTA 2025 for tool calling, 32K context
-**HuggingFace ID**: `Qwen/Qwen2.5-Coder-32B-Instruct`
+**Qwen2.5-Coder-32B-Instruct**
+- **ID**: `Qwen/Qwen2.5-Coder-32B-Instruct`
+- **Strengths**: Proven excellent tool calling, 32K context window
+- **Best for**: Reliable baseline for complex multi-tool coordination
 
-**Pros**:
-- Excellent tool calling
-- Large context window
-- Latest architecture
+**Qwen3-Coder-30B-A3B-Instruct**
+- **ID**: `Qwen/Qwen3-Coder-30B-A3B-Instruct`
+- **Strengths**: Latest Qwen3 architecture, optimized for agentic coding
+- **Best for**: Cutting-edge agent workflows and tool coordination
 
-**Cons**:
-- Slower inference
-- Higher resource usage
+**Qwen3-Coder-480B-A35B-Instruct**
+- **ID**: `Qwen/Qwen3-Coder-480B-A35B-Instruct`
+- **Strengths**: Most powerful Qwen3 variant, exceptional reasoning
+- **Best for**: Complex agent tasks requiring maximum capability
 
-**Recommended for**: Complex multi-tool coordination tasks
+#### CodeLlama Models
 
-#### Qwen3-8B
+**CodeLlama-34B-Instruct**
+- **ID**: `codellama/CodeLlama-34b-Instruct-hf`
+- **Strengths**: Meta's largest CodeLlama, strong code generation and tool calling
+- **Best for**: Code-heavy agent tasks, proven in community use
 
-**Description**: Newer architecture, excellent tool calling
-**HuggingFace ID**: `Qwen/Qwen3-8B`
+**CodeLlama-13B-Instruct**
+- **ID**: `codellama/CodeLlama-13b-Instruct-hf`
+- **Strengths**: Balanced performance, good tool calling capabilities
+- **Best for**: General-purpose coding agents, educational use
 
-**Pros**:
-- Good balance of speed/capability
-- Strong tool calling
-- Efficient
-
-**Cons**:
-- Smaller context than 32B model
-
-**Recommended for**: General purpose tool calling with good performance
-
-#### Mistral-7B-Instruct
-
-**Description**: Proven tool calling, efficient
-**HuggingFace ID**: `mistralai/Mistral-7B-Instruct-v0.3`
-
-**Pros**:
-- Fast inference
-- Proven reliability
-- Good efficiency
-
-**Cons**:
-- Less capable than newer models
-- Smaller parameter count
-
-**Recommended for**: Educational demos and rapid prototyping
+**CodeLlama-7B-Instruct**
+- **ID**: `codellama/CodeLlama-7b-Instruct-hf`
+- **Strengths**: Fast inference, efficient for simple tasks
+- **Best for**: Rapid prototyping, simple agent workflows
 
 ## 🚀 Quick Start
 
@@ -90,22 +82,54 @@ This project serves as an educational demonstration showing:
    export SMITHERY_API_KEY=your_smithery_token
    ```
 
-2. **Installation**:
+2. **Installation Options**:
+
+   **Option A: Using uv (Recommended)**
+   ```bash
+   # Install uv if not already installed
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+
+   # Sync dependencies from lockfile (fastest, most reliable)
+   uv sync
+
+   # Run demos directly with uv (no virtual env activation needed)
+   uv run python hf_demo.py 1
+   ```
+
+   **Option B: Traditional pip**
    ```bash
    pip install "smolagents[mcp]" python-dotenv
    ```
 
 ### Running Examples
 
+**Using uv (Recommended)**
 ```bash
-# Test different models by number (1-3)
-python simple_main.py 1  # Qwen2.5-Coder-32B-Instruct
-python simple_main.py 2  # Qwen3-8B
-python simple_main.py 3  # Mistral-7B-Instruct (default)
+# Test different models by number (1-6)
+uv run python hf_demo.py 1  # Qwen2.5-Coder-32B-Instruct (proven)
+uv run python hf_demo.py 2  # Qwen3-Coder-30B-A3B-Instruct (latest)
+uv run python hf_demo.py 3  # Qwen3-Coder-480B-A35B-Instruct (most powerful)
+uv run python hf_demo.py 4  # CodeLlama-34B-Instruct (Meta's best)
+uv run python hf_demo.py 5  # CodeLlama-13B-Instruct (balanced)
+uv run python hf_demo.py 6  # CodeLlama-7B-Instruct (fast)
+
+# Compare all models
+uv run python hf_model_tester.py
+
+# Validate configurations
+uv run python test_model_config.py
+```
+
+**Using traditional Python**
+```bash
+# Test different models by number (1-6)
+python hf_demo.py 1  # Qwen2.5-Coder-32B-Instruct (proven)
+python hf_demo.py 2  # Qwen3-Coder-30B-A3B-Instruct (latest)
+python hf_demo.py 3  # Qwen3-Coder-480B-A35B-Instruct (most powerful)
 
 # Or set via environment variable
-export MODEL_CHOICE=2
-python simple_main.py
+export MODEL_CHOICE=3
+python hf_demo.py
 ```
 
 ## 🧪 Example Workflows
@@ -122,11 +146,14 @@ The demo includes progressive examples:
 ### Model Selection
 
 ```python
-# In simple_main.py, models are easily switchable:
+# In hf_demo.py, models are easily switchable:
 AVAILABLE_MODELS = {
-    1: "Qwen/Qwen2.5-Coder-32B-Instruct",  # Powerful but slower
-    2: "Qwen/Qwen3-8B",                     # Balanced performance
-    3: "mistralai/Mistral-7B-Instruct-v0.3" # Fast and efficient
+    1: "Qwen/Qwen2.5-Coder-32B-Instruct",      # Proven tool calling
+    2: "Qwen/Qwen3-Coder-30B-A3B-Instruct",    # Latest architecture
+    3: "Qwen/Qwen3-Coder-480B-A35B-Instruct",  # Most powerful
+    4: "codellama/CodeLlama-34b-Instruct-hf",   # Meta's best
+    5: "codellama/CodeLlama-13b-Instruct-hf",   # Balanced
+    6: "codellama/CodeLlama-7b-Instruct-hf"     # Fast
 }
 ```
 
@@ -138,6 +165,12 @@ The project connects to two MCP servers:
 - **Geocoding**: OpenStreetMap location lookup via Smithery AI
 
 ## 📈 Performance Notes
+
+### uv Benefits
+- **Faster dependency resolution**: Uses locked versions for consistent installs
+- **Isolated environments**: No conflicts with system Python packages
+- **Zero configuration**: Works immediately with `uv run`, no venv activation needed
+- **Reproducible builds**: Exact dependency versions via `uv.lock`
 
 ### Rate Limits
 - **Hugging Face**: Generally more generous than Groq free tier
@@ -155,21 +188,23 @@ The project connects to two MCP servers:
 
 ```
 mcp_groq_smolagents/
-├── simple_main.py      # Main demo with HuggingFace models
-├── main.py            # Original Groq version (rate limited)
-├── test_models.py     # Model comparison script
-├── .env               # API keys (not in git)
-├── env.template       # Template for .env file
-└── README.md          # This file
+├── hf_demo.py           # Main demo with HuggingFace models (6 models)
+├── hf_model_tester.py   # Model comparison script
+├── main.py             # Original Groq version (historical reference)
+├── test_model_config.py # Validate new model configurations
+├── .env                # API keys (not in git)
+├── env.template        # Template for .env file
+└── README.md           # This file
 ```
 
 ### Adding New Models
 
 To test additional models:
 
-1. Add to `AVAILABLE_MODELS` dict in `simple_main.py`
-2. Ensure the model supports function/tool calling
-3. Test with basic examples first
+1. Add to `AVAILABLE_MODELS` dict in `hf_demo.py` and `hf_model_tester.py`
+2. Ensure the model supports function/tool calling (essential for MCP integration)
+3. Test configuration with `python test_model_config.py`
+4. Run basic test with `python hf_demo.py <model_number>`
 
 ### Troubleshooting
 
